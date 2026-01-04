@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 5 – Code finaliseren</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #8adfbc;
+      color: #161717;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px);
+    }
+
+    .step:hover .step-number {
+      transform: scale(1.2) rotate(-5deg);
+    }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- TOPBANNER / NAV -->
+<nav class="w-full bg-white/40 backdrop-blur-md shadow-md">
+  <div class="max-w-[65vw] mx-auto flex items-center justify-between py-4 px-4">
+
+    <a href="index.html"
+       class="px-6 py-3 bg-white/30 backdrop-blur-xl rounded-xl font-semibold text-lg shadow-md hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+      Home
+    </a>
+
+    <div class="relative flex items-center gap-4">
+      <a href="src/ColartA_1GDM1_LostInTranslation-Projectdocumentatie.pdf" download
+         class="px-6 py-3 bg-white/30 backdrop-blur-xl rounded-xl font-semibold text-lg shadow-md hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+        Download PDF
+      </a>
+
+      <button id="weeksButton"
+              onclick="toggleWeeksMenu()"
+              class="px-8 py-3 bg-white/30 backdrop-blur-xl rounded-xl font-semibold text-lg shadow-md hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+        Weken ▼
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- DROPDOWN -->
+<div id="weeksMenu"
+     class="fixed top-20 right-[17.5vw] w-64 max-h-64 overflow-y-auto
+            bg-[#eaf9f3] rounded-2xl shadow-xl p-4 space-y-2
+            opacity-0 pointer-events-none transform translate-y-4
+            transition-all duration-300 z-[9999]">
+
+  <a href="indexweek1.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 1</a>
+  <a href="indexweek2.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 2</a>
+  <a href="indexweek3.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 3</a>
+  <a href="indexweek4.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 4</a>
+  <a href="indexweek5.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 5</a>
+  <a href="indexweek6.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 6</a>
+  <a href="indexweek7.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 7</a>
+  <a href="indexweek8.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 8</a>
+  <a href="indexweek9.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 9</a>
+  <a href="indexweek10.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 10</a>
+  <a href="indexweek11.html" class="block py-2 px-3 rounded-lg hover:bg-[#d7f2e7] transition font-medium">Week 11</a>
+</div>
+
+<script>
+  function toggleWeeksMenu() {
+    const menu = document.getElementById("weeksMenu");
+    menu.classList.toggle("opacity-0");
+    menu.classList.toggle("pointer-events-none");
+    menu.classList.toggle("translate-y-4");
+  }
+  document.addEventListener("click", function(event) {
+    const button = document.getElementById("weeksButton");
+    const menu = document.getElementById("weeksMenu");
+    if (!button.contains(event.target) && !menu.contains(event.target)) {
+      menu.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+    }
+  });
+</script>
+
+<!-- CREATIEVE CONTENT -->
+<main class="flex-grow max-w-[75vw] mx-auto py-20 space-y-24">
+
+  <!-- INTRO -->
+  <section class="grid md:grid-cols-2 gap-16 items-center">
+    <div>
+      <h1 class="text-6xl font-montserrat font-extrabold leading-tight">
+        Week 5  
+        <span class="block text-emerald-700">Code Finaliseren</span>
+      </h1>
+      <p class="mt-8 text-lg opacity-90">
+        In week 5 lag de focus op het afronden van de code en het proberen te uploaden naar GitHub en Netlify. 
+        Hoewel het uploaden niet meteen lukte, heb ik hulp gevraagd en zo geleerd hoe je een online website maakt van je schermen.
+      </p>
+    </div>
+
+    <div class="glass rounded-[2.5rem] p-10 shadow-2xl">
+      <p class="text-sm uppercase tracking-widest opacity-70 mb-4">
+        Focus van de week
+      </p>
+      <ul class="space-y-4 text-lg">
+        <li>→ Code afronden</li>
+        <li>→ Het uploaden naar GitHub en Netlify testen</li>
+        <li>→ Hulp vragen en oplossen van fouten</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="space-y-10">
+    <h2 class="text-4xl font-bold font-montserrat">
+      Mijn (Denk)proces
+    </h2>
+
+    <div class="space-y-6">
+
+      <div class="step glass rounded-3xl p-8 flex gap-8 items-start transition">
+        <div class="step-number text-5xl font-extrabold text-emerald-700 transition">
+          01
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold mb-2">Code afronden</h3>
+          <p class="opacity-90">
+            Ik werkte alle schermen uit in HTML en CSS en zorgde dat ze functioneel waren. In deze periode waren ze nog verre van mooi, maar dat gaat hopelijk iedere week verbeteren.
+          </p>
+        </div>
+      </div>
+
+      <div class="step glass rounded-3xl p-8 flex gap-8 items-start transition">
+        <div class="step-number text-5xl font-extrabold text-emerald-700 transition">
+          02
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold mb-2">Uploaden naar GitHub</h3>
+          <p class="opacity-90">
+            Probeerde de bestanden naar GitHub te publiceren en vervolgens via Netlify online te zetten.
+          </p>
+        </div>
+      </div>
+
+      <div class="step glass rounded-3xl p-8 flex gap-8 items-start transition">
+        <div class="step-number text-5xl font-extrabold text-emerald-700 transition">
+          03
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold mb-2">Hulp en oplossen</h3>
+          <p class="opacity-90">
+            Toen iets niet werkte, vroeg ik hulp en leerde ik hoe ik fouten kan oplossen bij het deployen van een project.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="text-center glass rounded-[3rem] p-16 shadow-2xl">
+    <blockquote class="text-3xl font-light italic leading-relaxed">
+      “Een website maken is meer dan code schrijven, het is meestal met vallen en opstaan.”
+    </blockquote>
+    <p class="mt-6 opacity-70">
+      — Quote of the week
+    </p>
+  </section>
+</main>
+
+<!-- Vorige / Volgende week knoppen -->
+<div class="flex justify-center gap-8 my-12">
+  <!-- Vorige week knop -->
+  <a href="indexweek4.html"
+     class="glass px-10 py-4 text-lg font-semibold rounded-2xl shadow-2xl
+            hover:scale-105 hover:shadow-3xl transition-all duration-300">
+    ← Vorige week
+  </a>
+
+  <!-- Volgende week knop -->
+  <a href="indexweek6.html"
+     class="glass px-10 py-4 text-lg font-semibold rounded-2xl shadow-2xl
+            hover:scale-105 hover:shadow-3xl transition-all duration-300">
+    Volgende week →
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="w-full bg-white/30 backdrop-blur-md text-center py-4 mt-auto shadow-inner">
+  <p class="text-sm text-[#161717]/80">
+    Anthony Colart (1GDM1) - Bekijk de laatste versie van mijn code op
+    <a href="https://github.com/Anthony-Colart/ColartAnthonyWebsiteWeek13.git" 
+       target="_blank" 
+       class="underline font-semibold hover:text-black transition">
+       GitHub
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>
